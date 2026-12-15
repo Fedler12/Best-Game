@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BEST GAME</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Space+Mono&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="mark">✦</div>
+      <div>
+        <h1 class="logo">BEST GAME</h1>
+        <p class="sub">JOUEURS · CATÉGORIES · QUESTIONS</p>
+      </div>
+      <span class="pill">Partie privée</span>
+    </header>
+
+    <div class="grid">
+      <main>
+        <div class="hero">
+          <div>
+            <small>PARTIE DE</small>
+            <h2 id="host">BIENVENUE</h2>
+          </div>
+          <div class="chosen">
+            <small>CATÉGORIE CHOISIE</small>
+            <span id="chosen">Choisis une carte</span>
+          </div>
+        </div>
+
+        <section class="card">
+          <div id="pick">
+            <div class="step">
+              <div><small>ÉTAPE 1</small><h3>Choisis ton terrain</h3></div>
+              <span class="count">6 CATÉGORIES</span>
+            </div>
+            <div class="cards" id="cards"></div>
+            <p class="hint" id="pickHint"></p>
+          </div>
+
+          <div id="consent" class="hidden">
+            <div class="step"><div><small>AVEC ACCORD</small><h3>À cœur ouvert</h3></div></div>
+            <p id="consentText"></p>
+            <div class="row">
+              <button class="btn" id="yes">Oui, je suis d’accord</button>
+              <button class="btn alt" id="no">Non, changer de carte</button>
+            </div>
+          </div>
+
+          <div id="ask" class="hidden">
+            <div class="step"><div><small id="askCat">ÉTAPE 2</small><h3>Ta question</h3></div></div>
+            <div class="who" id="who"></div>
+            <p class="q" id="q"></p>
+            <label for="answer" class="hint">Ta réponse</label>
+            <textarea id="answer"></textarea>
+            <label for="photo" class="hint">Ajouter une photo (facultatif)</label>
+            <input type="file" id="photo" accept="image/*">
+            <img id="photoPreview" class="photo-preview hidden" alt="Aperçu de la photo sélectionnée">
+            <label class="chk"><input type="checkbox" id="sensitive"> Réponse sensible (disparaît après 1 minute)</label>
+            <div class="row">
+              <button class="btn" id="save">Enregistrer la réponse</button>
+              <button class="btn alt" id="other">Autre question</button>
+              <button class="btn alt" id="back">Changer de carte</button>
+            </div>
+          </div>
+
+          <div class="answers" id="answers"></div>
+        </section>
+      </main>
+
+      <aside>
+        <section class="trust">
+          <h3>🛡 Jouez en confiance</h3>
+          <p>Les réponses textuelles sont enregistrées dans un espace partagé. Évitez d’y écrire des informations très privées ou que vous ne voudriez pas partager.</p>
+          <code>Les réponses sensibles disparaissent automatiquement après 1 minute.</code>
+        </section>
+        <section class="players">
+          <header><h3>Joueurs</h3><span class="count" id="nb">0</span></header>
+          <div id="list"></div>
+          <div class="join">
+            <input type="text" id="name" maxlength="20" placeholder="Prénom" aria-label="Prénom du joueur" autocomplete="off">
+            <button class="btn" id="add">Créer / rejoindre</button>
+          </div>
+          <div class="join">
+            <input type="text" id="searchName" maxlength="20" placeholder="Rechercher un prénom" aria-label="Rechercher un joueur" autocomplete="off">
+            <button class="btn alt" id="search">Rechercher</button>
+          </div>
+          <p class="hint" id="joinHint"></p>
+        </section>
+      </aside>
+    </div>
+  </div>
+
+  <script src="../js/app.js"></script>
+</body>
+</html>
